@@ -23,6 +23,52 @@ let checkoutState = {
   submitting: false
 };
 
+let lastAutoCopiedOrderCode = '';
+
+function copyTextSync(text, containerEl) {
+  const host = containerEl || document.body;
+  if (!host) return false;
+
+  const prevFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.readOnly = true;
+  textarea.setAttribute('aria-hidden', 'true');
+  textarea.style.cssText =
+    'position:fixed;top:0;left:0;width:2em;height:2em;padding:0;border:0;outline:none;box-shadow:none;background:transparent;opacity:0;font-size:16px;';
+  host.appendChild(textarea);
+
+  let copied = false;
+  try {
+    textarea.focus({ preventScroll: true });
+    textarea.select();
+    textarea.setSelectionRange(0, text.length);
+    copied = document.execCommand('copy');
+  } catch {
+    copied = false;
+  } finally {
+    textarea.remove();
+    try {
+      prevFocus?.focus({ preventScroll: true });
+    } catch {
+      /* ignore focus restore error */
+    }
+  }
+  return copied;
+}
+
+async function copyTextReliable(text, containerEl) {
+  if (navigator.clipboard?.writeText && document.hasFocus()) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      /* fall back to synchronous execCommand copy inside active container */
+    }
+  }
+  return copyTextSync(text, containerEl);
+}
+
 export function ensureCheckoutDialogMounted() {
   const modalRoot = document.getElementById('modal-root');
   if (!modalRoot || document.getElementById('checkout-dialog')) return;
@@ -181,9 +227,9 @@ function renderCheckoutDialog() {
         <div class="surface-card" style="padding:0.9rem;display:flex;flex-direction:column;gap:0.55rem;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
             <strong style="font-size:0.84rem;">Format Pesanan Siap Kirim</strong>
-            <span class="badge badge-cepat">Pembayaran via Admin WA</span>
+            <span class="badge badge-cepat" id="copy-status-badge">Pembayaran via Admin WA</span>
           </div>
-          <pre style="margin:0;white-space:pre-wrap;font-family:var(--font-mono);font-size:0.76rem;line-height:1.45;padding:0.65rem;border-radius:var(--radius-sm);background:var(--bg-surface-2);color:var(--text-primary);">${escapeHtml(waMessage)}</pre>
+          <pre id="order-wa-preview" title="Klik untuk menyalin format pesanan" style="margin:0;white-space:pre-wrap;font-family:var(--font-mono);font-size:0.76rem;line-height:1.45;padding:0.65rem;border-radius:var(--radius-sm);background:var(--bg-surface-2);color:var(--text-primary);cursor:pointer;">${escapeHtml(waMessage)}</pre>
         </div>
 
         <a
@@ -222,17 +268,68 @@ function renderCheckoutDialog() {
       </div>
     `;
 
-    const copyFormat = async () => {
-      try {
-        await navigator.clipboard.writeText(waMessage);
-        showToast('Format pesanan disalin — tinggal tempel di chat WhatsApp!');
-      } catch {
-        showToast(`Kode pesanan Anda: ${order.orderCode}`);
+    const statusBadge = dialog.querySelector('#copy-status-badge');
+    const copyBtn = dialog.querySelector('#copy-order-code-btn');
+    const waBtn = dialog.querySelector('#open-wa-payment-btn');
+    const previewEl = dialog.querySelector('#order-wa-preview');
+    let copyResetTimer = null;
+
+    const markCopiedUI = () => {
+      if (statusBadge) statusBadge.textContent = '✓ Format Tersalin';
+      if (copyBtn) {
+        copyBtn.textContent = '✓ Format Tersalin!';
+        clearTimeout(copyResetTimer);
+        copyResetTimer = setTimeout(() => {
+          copyBtn.textContent = 'Salin Format Pesanan';
+        }, 2500);
       }
     };
 
-    dialog.querySelector('#copy-order-code-btn')?.addEventListener('click', copyFormat);
-    dialog.querySelector('#open-wa-payment-btn')?.addEventListener('click', copyFormat);
+    if (lastAutoCopiedOrderCode !== order.orderCode) {
+      lastAutoCopiedOrderCode = order.orderCode;
+      if (copyTextSync(waMessage, dialog)) {
+        markCopiedUI();
+      } else {
+        copyTextReliable(waMessage, dialog).then((ok) => {
+          if (ok) markCopiedUI();
+        });
+      }
+    }
+
+    const handleManualCopy = async () => {
+      const ok = await copyTextReliable(waMessage, dialog);
+      if (ok) {
+        markCopiedUI();
+        showToast('Format pesanan tersalin — tinggal tempel (Paste) di chat WhatsApp!');
+      } else {
+        showToast('Silakan pilih teks format pesanan lalu tekan Ctrl+C / Salin.');
+      }
+    };
+
+    copyBtn?.addEventListener('click', handleManualCopy);
+    previewEl?.addEventListener('click', handleManualCopy);
+
+    waBtn?.addEventListener('click', async (e) => {
+      const targetUrl = e.currentTarget?.href || buildWhatsAppUrl();
+      if (copyTextSync(waMessage, dialog)) {
+        markCopiedUI();
+        showToast('Format pesanan tersalin — tinggal tempel (Paste) di chat WhatsApp!');
+        return;
+      }
+
+      e.preventDefault();
+      const asyncCopied = await copyTextReliable(waMessage, dialog);
+      if (asyncCopied) {
+        markCopiedUI();
+        showToast('Format pesanan tersalin — tinggal tempel (Paste) di chat WhatsApp!');
+      } else {
+        showToast(`Kode pesanan Anda: ${order.orderCode}`);
+      }
+      const opened = window.open(targetUrl, '_blank', 'noopener,noreferrer');
+      if (!opened) {
+        window.location.href = targetUrl;
+      }
+    });
 
     dialog.querySelector('#track-created-order-btn')?.addEventListener('click', () => {
       dialog.close();
