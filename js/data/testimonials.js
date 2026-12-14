@@ -23,10 +23,10 @@ export const TESTIMONIALS = [
     city: 'Surabaya',
     productSlug: 'canva',
     productName: 'CANVA',
-    packageTitle: 'CANVA PRO • INVITE • 1 TAHUN',
+    packageTitle: 'CANVA PRO • HEAD • 3 BULAN',
     rating: 5,
     date: '06 Des 2026',
-    quote: 'Langsung aktif via link invite, semua desain tugas kuliahku aman tidak hilang sama sekali. Bayar pakai QRIS juga langsung terdeteksi admin.'
+    quote: 'Langsung aktif untuk 3 bulan, semua desain tugas kuliahku lancar diekspor tanpa watermark. Admin WhatsApp juga gercep banget.'
   },
   {
     id: 'rev-3',
@@ -34,7 +34,7 @@ export const TESTIMONIALS = [
     city: 'Jakarta Selatan',
     productSlug: 'muse-ai',
     productName: 'MUSE AI',
-    packageTitle: 'BUFF TOKEN MUSE • 1 MILIAR TOKEN',
+    packageTitle: 'BUFF TOKEN MUSE • 1 MILIAR',
     rating: 5,
     date: '05 Des 2026',
     quote: 'Sudah langganan buff token Muse AI dua kali di MIC STORE. Token masuk utuh 1 miliar dan adminnya responsif bantu cek kalau ada kendala.'
@@ -45,7 +45,7 @@ export const TESTIMONIALS = [
     city: 'Yogyakarta',
     productSlug: 'capcut',
     productName: 'CAPCUT',
-    packageTitle: 'CAPCUT PRO • PRIVATE • 1 BULAN',
+    packageTitle: 'CAPCUT PRO • 1 BULAN',
     rating: 5,
     date: '03 Des 2026',
     quote: 'Akhirnya bisa ekspor video klien 4K tanpa watermark dan pakai auto-caption Pro dengan lancar. Akun private jadi lebih tenang.'
@@ -56,7 +56,7 @@ export const TESTIMONIALS = [
     city: 'Medan',
     productSlug: 'chatgpt',
     productName: 'CHATGPT',
-    packageTitle: 'CHATGPT PLUS • PRIVATE • 1 BULAN',
+    packageTitle: 'CHATGPT PLUS • 1 BULAN',
     rating: 5,
     date: '01 Des 2026',
     quote: 'ChatGPT Plus private lancar buat bantu coding dan analisis CSV kerjaan kantor. Panduan pemakaian dari admin juga jelas.'
@@ -67,10 +67,10 @@ export const TESTIMONIALS = [
     city: 'Semarang',
     productSlug: 'express-vpn',
     productName: 'EXPRESS VPN',
-    packageTitle: 'EXPRESS VPN • PRIVATE • 1 BULAN',
+    packageTitle: 'EXPRESS VPN • PREMIUM • 1 BULAN',
     rating: 5,
     date: '28 Nov 2026',
-    quote: 'Dipakai buat kerja remote dan akses server luar negeri stabil banget. Koneksi kencang dan garansinya jelas tertulis.'
+    quote: 'Dipakai buat kerja remote dan akses server luar negeri stabil banget. Koneksi kencang dan detail paketnya dijelaskan transparan sebelum order.'
   },
   {
     id: 'rev-7',
@@ -89,10 +89,10 @@ export const TESTIMONIALS = [
     city: 'Makassar',
     productSlug: 'canva',
     productName: 'CANVA',
-    packageTitle: 'CANVA PRO • INVITE • 1 BULAN',
+    packageTitle: 'CANVA PRO • HEAD • 3 BULAN',
     rating: 5,
     date: '22 Nov 2026',
-    quote: 'Murah meriah untuk kebutuhan presentasi mendadak. Sekali checkout QRIS langsung aktif.'
+    quote: 'Murah meriah untuk kebutuhan presentasi dan desain 3 bulan ke depan. Sekali konfirmasi WhatsApp admin langsung beres.'
   }
 ];
 

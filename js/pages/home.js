@@ -73,6 +73,10 @@ export function renderHomePage(remainingPromoSeconds) {
   const promo = getPromoPackages()[0];
   const cd = formatCountdown(remainingPromoSeconds);
   const filteredProducts = getFilteredProducts();
+  const minStorePriceRaw = Math.min(
+    ...PRODUCTS.map((p) => Number(p.startingPrice || 0)).filter((v) => v > 0)
+  );
+  const minStorePrice = Number.isFinite(minStorePriceRaw) ? minStorePriceRaw : 11500;
   const waUrl = buildWhatsAppUrl(`Halo admin ${STORE_CONFIG.name}, saya ingin bertanya soal stok & paket produk.`);
 
   return `
@@ -88,7 +92,7 @@ export function renderHomePage(remainingPromoSeconds) {
             </h1>
             <p class="hero-lead">
               Canva Pro, Gemini AI, Muse AI, ChatGPT, CapCut Pro, hingga ExpressVPN — mulai
-              <strong class="mono">${formatRupiah(5100)}</strong>. Aktivasi cepat 1–20 menit langsung melalui WhatsApp resmi dengan garansi jelas di setiap paket.
+              <strong class="mono">${formatRupiah(minStorePrice)}</strong>. Aktivasi cepat 1–20 menit langsung melalui WhatsApp resmi dengan garansi jelas di setiap paket.
             </p>
           </div>
 

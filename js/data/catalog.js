@@ -90,8 +90,8 @@ const RAW_PRODUCTS = [
         deliverySpeed: 'Manual',
         warranty: 'Tanpa Garansi',
         hasWarranty: false,
-        sold: 5,
-        stock: 8,
+        sold: 6,
+        stock: 7,
         features: [
           'Paket paling favorit: aktif di email pribadi via sistem invite resmi',
           'Mendapat fasilitas Gemini AI Pro & ruang simpan Google One 2 TB',
@@ -131,40 +131,21 @@ const RAW_PRODUCTS = [
     shortDesc: 'Asisten AI riset dan penulisan dengan kuota token besar untuk artikel, ringkasan dokumen, dan coding.',
     packages: [
       {
-        id: 'muse-starter-300m',
-        title: 'MUSE AI • STARTER PACK • 300 JUTA TOKEN',
-        accountType: 'Private',
+        id: 'muse-buff-1b',
+        title: 'BUFF TOKEN MUSE • 1 MILIAR',
+        accountType: 'Invite',
         durationMonths: 1,
-        durationLabel: '300 Juta Token',
+        durationLabel: '1 Miliar Token',
         basePrice: 6500,
         deliverySpeed: 'Proses Cepat',
-        warranty: 'Garansi 7 Hari',
+        warranty: 'Garansi Penuh',
         hasWarranty: true,
         sold: 2,
         stock: 15,
         features: [
-          'Kuota 300 juta token siap pakai untuk riset & drafting',
-          'Diproses cepat oleh admin dalam hitungan menit',
-          'Cocok untuk pengguna baru yang ingin mencoba performa Muse AI',
-          'Garansi aktivasi dan fungsi 7 hari'
-        ]
-      },
-      {
-        id: 'muse-buff-1b',
-        title: 'BUFF TOKEN MUSE • 1 MILIAR TOKEN',
-        accountType: 'Invite',
-        durationMonths: 1,
-        durationLabel: '1 Miliar Token',
-        basePrice: 15000,
-        deliverySpeed: 'Proses Cepat',
-        warranty: 'Garansi Proses',
-        hasWarranty: true,
-        sold: 1,
-        stock: 12,
-        features: [
           'Top up / buff langsung 1 miliar token ke akun Muse AI Anda',
           'Tidak mengubah riwayat workspace yang sudah ada',
-          'Garansi proses sampai token masuk 100%',
+          'Garansi penuh sampai token masuk 100%',
           'Ideal untuk heavy user dan tim konten'
         ]
       },
@@ -176,15 +157,15 @@ const RAW_PRODUCTS = [
         durationLabel: '1 Miliar Token',
         basePrice: 18000,
         deliverySpeed: 'Proses Cepat',
-        warranty: 'Garansi 14 Hari',
-        hasWarranty: true,
+        warranty: 'Tanpa Garansi',
+        hasWarranty: false,
         sold: 1,
         stock: 10,
         features: [
           'Akun siap pakai berkapasitas 1 miliar token penuh',
           'Mendukung pengolahan dokumen panjang & multi-bahasa',
           'Detail login dikirim ke WhatsApp aktif Anda',
-          'Garansi penggantian selama 14 hari'
+          'Status paket Tanpa Garansi tertulis jelas sebelum bayar'
         ]
       }
     ]
@@ -201,13 +182,13 @@ const RAW_PRODUCTS = [
     packages: [
       {
         id: 'chatgpt-go-private-3m',
-        title: 'CHATGPT GO • PRIVATE • 3 BULAN',
+        title: 'CHATGPT GO • 3 BULAN',
         accountType: 'Private',
         durationMonths: 3,
         durationLabel: '3 Bulan',
         basePrice: 85000,
         deliverySpeed: 'Proses Cepat',
-        warranty: 'Garansi 1 Bulan',
+        warranty: 'Garansi Login',
         hasWarranty: true,
         sold: 0,
         stock: 5,
@@ -215,12 +196,12 @@ const RAW_PRODUCTS = [
           'Akun private milik sendiri selama 3 bulan penuh',
           'Limit pesan lebih lega dibanding versi gratis',
           'Mendukung upload file PDF, gambar, dan analisis cepat',
-          'Garansi 1 bulan penuh dari MIC STORE'
+          'Garansi Login dari MIC STORE saat serah terima akun'
         ]
       },
       {
         id: 'chatgpt-plus-private-1m',
-        title: 'CHATGPT PLUS • PRIVATE • 1 BULAN',
+        title: 'CHATGPT PLUS • 1 BULAN',
         accountType: 'Private',
         durationMonths: 1,
         durationLabel: '1 Bulan',
@@ -247,44 +228,25 @@ const RAW_PRODUCTS = [
     tint: 'rgba(124, 58, 237, 0.14)',
     deliverySpeed: 'Instan',
     etaText: 'Aktivasi 1–5 menit',
-    shortDesc: 'Canva Pro via Invite langsung ke email Anda. Buka jutaan template premium, Brand Kit, dan Magic Resize.',
+    shortDesc: 'Canva Pro Head 3 Bulan siap pakai. Buka jutaan template premium, Brand Kit, Magic Studio, dan Magic Resize.',
     packages: [
       {
-        id: 'canva-pro-invite-1m',
-        title: 'CANVA PRO • INVITE • 1 BULAN',
-        accountType: 'Invite',
-        durationMonths: 1,
-        durationLabel: '1 Bulan',
-        basePrice: 100,
+        id: 'canva-pro-head-3m',
+        title: 'CANVA PRO • HEAD • 3 BULAN',
+        accountType: 'Private',
+        durationMonths: 3,
+        durationLabel: '3 Bulan',
+        basePrice: 16000,
         deliverySpeed: 'Instan',
-        warranty: 'Garansi 1 Bulan',
-        hasWarranty: true,
-        sold: 2,
-        stock: 25,
-        features: [
-          'Invite langsung ke akun Canva pribadi milik Anda',
-          'Buka fitur Hapus Background, Magic Studio, dan aset Pro',
-          'Semua desain lama Anda tetap tersimpan rapi',
-          'Garansi penuh selama 1 bulan'
-        ]
-      },
-      {
-        id: 'canva-pro-invite-12m',
-        title: 'CANVA PRO • INVITE • 1 TAHUN',
-        accountType: 'Invite',
-        durationMonths: 12,
-        durationLabel: '1 Tahun',
-        basePrice: 10000,
-        deliverySpeed: 'Instan',
-        warranty: 'Garansi 6 Bulan',
+        warranty: 'Garansi 7 Hari',
         hasWarranty: true,
         sold: 0,
-        stock: 15,
+        stock: 4,
         features: [
-          'Paket super hemat untuk kebutuhan desain selama 1 tahun',
-          'Aktif di email sendiri tanpa perlu pindah akun',
-          'Ekspor PNG transparan, SVG, dan PDF resolusi cetak',
-          'Garansi pemakaian 6 bulan'
+          'Akun Head Canva Pro aktif selama 3 bulan penuh',
+          'Buka fitur Hapus Background, Magic Studio, Brand Kit, dan aset Pro',
+          'Ekspor PNG transparan, SVG, dan PDF resolusi tinggi',
+          'Garansi aktif 7 hari dari MIC STORE'
         ]
       }
     ]
@@ -301,7 +263,7 @@ const RAW_PRODUCTS = [
     packages: [
       {
         id: 'capcut-pro-private-7d',
-        title: 'CAPCUT PRO • PRIVATE • 7 HARI',
+        title: 'CAPCUT PRO • 7 HARI',
         accountType: 'Private',
         durationMonths: 0.25,
         durationLabel: '7 Hari',
@@ -309,7 +271,7 @@ const RAW_PRODUCTS = [
         deliverySpeed: 'Proses Cepat',
         warranty: 'Garansi 7 Hari',
         hasWarranty: true,
-        sold: 1,
+        sold: 0,
         stock: 14,
         features: [
           'Cocok untuk kejar deadline konten Reels, TikTok, dan Shorts',
@@ -320,7 +282,7 @@ const RAW_PRODUCTS = [
       },
       {
         id: 'capcut-pro-private-1m',
-        title: 'CAPCUT PRO • PRIVATE • 1 BULAN',
+        title: 'CAPCUT PRO • 1 BULAN',
         accountType: 'Private',
         durationMonths: 1,
         durationLabel: '1 Bulan',
@@ -328,7 +290,7 @@ const RAW_PRODUCTS = [
         deliverySpeed: 'Proses Cepat',
         warranty: 'Garansi 1 Bulan',
         hasWarranty: true,
-        sold: 0,
+        sold: 1,
         stock: 9,
         features: [
           'Akun Private CapCut Pro aktif 1 bulan penuh',
@@ -351,21 +313,21 @@ const RAW_PRODUCTS = [
     packages: [
       {
         id: 'expressvpn-private-1m',
-        title: 'EXPRESS VPN • PRIVATE • 1 BULAN',
+        title: 'EXPRESS VPN • PREMIUM • 1 BULAN',
         accountType: 'Private',
         durationMonths: 1,
         durationLabel: '1 Bulan',
         basePrice: 34000,
         deliverySpeed: 'Proses Cepat',
-        warranty: 'Garansi 1 Bulan',
-        hasWarranty: true,
+        warranty: 'Tanpa Garansi',
+        hasWarranty: false,
         sold: 0,
-        stock: 7,
+        stock: 10,
         features: [
           'Akun Private dengan kode aktivasi atau login resmi',
           'Server kencang di Singapura, Jepang, Amerika, dan Eropa',
           'Mendukung Windows, macOS, Android, iOS, dan ekstensi browser',
-          'Garansi aktif 1 bulan'
+          'Status paket Tanpa Garansi tertulis jelas sebelum bayar'
         ]
       }
     ]
@@ -451,7 +413,7 @@ export const RECENT_ACTIVITY = [
     slug: 'muse-ai'
   },
   {
-    packageTitle: 'CANVA PRO • INVITE • 1 BULAN',
+    packageTitle: 'CANVA PRO • HEAD • 3 BULAN',
     qty: '1x',
     status: 'Terverifikasi',
     timeAgo: '4 hari lalu',

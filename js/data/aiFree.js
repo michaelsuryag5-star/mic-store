@@ -56,11 +56,11 @@ export const FALLBACK_AI_FREE_RESOURCES = [
     title: 'Trik Maksimalkan Canva Gratis Sebelum Upgrade Pro',
     category: 'Desain & Konten',
     badge: 'TIPS HEMAT',
-    summary: 'Kombinasikan elemen gratis Canva, palet warna kustom, dan alat kompresi eksternal sebelum memutuskan upgrade ke Canva Pro Invite Rp5.100 di MIC STORE.',
+    summary: 'Kombinasikan elemen gratis Canva, palet warna kustom, dan alat kompresi eksternal sebelum memutuskan upgrade ke Canva Pro Head 3 Bulan Rp21.000 di MIC STORE.',
     steps: [
       'Filter pencarian elemen Canva dengan mengetik keyword + free',
       'Gunakan fitur Styles untuk mengunci konsistensi warna dan font',
-      'Jika butuh Hapus Background atau Magic Resize instan, upgrade ke Canva Pro Invite hanya Rp5.100'
+      'Jika butuh Hapus Background atau Magic Resize instan, upgrade ke Canva Pro Head 3 Bulan hanya Rp21.000'
     ],
     url: 'https://www.canva.com'
   },
@@ -73,7 +73,7 @@ export const FALLBACK_AI_FREE_RESOURCES = [
     steps: [
       'Buka capcut.com atau aplikasi CapCut Desktop versi gratis',
       'Gunakan Auto Cut untuk menyusun potongan video awal secara cepat',
-      'Upgrade ke CapCut Pro Private Rp12.500 (7 Hari) saat perlu ekspor efek Pro tanpa watermark'
+      'Upgrade ke CapCut Pro 7 Hari Rp12.500 saat perlu ekspor efek Pro tanpa watermark'
     ],
     url: 'https://www.capcut.com'
   }

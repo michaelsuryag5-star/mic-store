@@ -210,10 +210,10 @@ export const BLOG_POSTS = [
     readTime: '4 menit baca',
     featured: false,
     author: 'Tim MIC STORE',
-    excerpt: 'Mengupas paket Starter 300 Juta Token hingga Buff 1 Miliar Token Muse AI untuk mempercepat penulisan artikel dan riset.',
+    excerpt: 'Mengupas paket Buff Token 1 Miliar hingga Muse AI 1 Miliar Token untuk mempercepat penulisan artikel dan riset.',
     content: [
       'Muse AI dirancang bagi penulis, mahasiswa, dan tim riset yang membutuhkan kuota token raksasa tanpa cemas cepat habis di tengah proyek.',
-      'Di MIC STORE tersedia paket Starter Pack 300 Juta Token untuk pengguna awal, hingga opsi Buff 1 Miliar Token langsung ke akun Muse AI Anda.',
+      'Di MIC STORE tersedia paket Buff Token Muse 1 Miliar langsung ke akun Muse AI Anda maupun akun siap pakai Muse AI 1 Miliar Token.',
       'Dengan kapasitas tersebut, Anda bisa menyusun kerangka tulisan panjang, merangkum transkrip wawancara, dan menerjemahkan materi teknis dalam satu ruang kerja.'
     ]
   }

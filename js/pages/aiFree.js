@@ -1,13 +1,18 @@
 import { STORE_CONFIG } from '../config.js';
+import { PRODUCTS } from '../data/catalog.js';
 import { liveStoreState } from '../services/supabase.js';
 import { ICONS } from '../components/icons.js';
-import { buildWhatsAppUrl, escapeHtml } from '../utils/format.js';
+import { buildWhatsAppUrl, escapeHtml, formatRupiah } from '../utils/format.js';
 
 let selectedAiFreeCategory = 'all';
 
 export function renderAiFreePage() {
   const resources = liveStoreState.aiFreeResources || [];
   const categories = ['all', ...new Set(resources.map((r) => r.category))];
+  const minStorePriceRaw = Math.min(
+    ...PRODUCTS.map((p) => Number(p.startingPrice || 0)).filter((v) => v > 0)
+  );
+  const minStorePrice = Number.isFinite(minStorePriceRaw) ? minStorePriceRaw : 11500;
   const filtered =
     selectedAiFreeCategory === 'all'
       ? resources
@@ -91,7 +96,7 @@ export function renderAiFreePage() {
       <div class="surface-card" style="margin-top:2rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
         <div>
           <h2 style="font-size:1.15rem;margin-bottom:0.25rem;">Butuh Limit Lebih Besar atau Fitur Pro Penuh?</h2>
-          <p class="text-secondary" style="font-size:0.88rem;">Lihat paket Gemini AI Pro, ChatGPT Plus, Muse AI, dan Canva Pro mulai Rp5.100 di katalog MIC STORE.</p>
+          <p class="text-secondary" style="font-size:0.88rem;">Lihat paket Gemini AI Pro, ChatGPT Plus, Muse AI, dan Canva Pro mulai ${formatRupiah(minStorePrice)} di katalog MIC STORE.</p>
         </div>
         <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
           <a href="#/produk/gemini-ai" class="btn btn-primary btn-sm">Paket Gemini AI</a>

@@ -20,14 +20,14 @@ function getAccountTypeExplanation(type) {
 }
 
 function getPackageTerms(pkg) {
-  const warrantyTitle = pkg.hasWarranty ? `GARANSI FULL (${pkg.warranty.toUpperCase()})` : 'PAKET TANPA GARANSI';
+  const warrantyTitle = pkg.hasWarranty ? `KETENTUAN GARANSI (${pkg.warranty.toUpperCase()})` : 'PAKET TANPA GARANSI';
   const accountRule =
     pkg.accountType === 'Invite'
       ? 'Pelanggan wajib memberikan alamat email aktif yang belum tergabung dalam grup langganan sejenis.'
       : 'Pelanggan wajib menggunakan detail login sesuai panduan dan menjaga kerahasiaan akun.';
 
   const warrantyRule = pkg.hasWarranty
-    ? `Garansi berlaku selama ${pkg.durationLabel} penuh apabila kendala bukan disebabkan kelalaian pembeli.`
+    ? `Ketentuan garansi mengikuti label paket (${pkg.warranty}) apabila kendala bukan disebabkan kelalaian pembeli.`
     : 'Paket ini berlabel Tanpa Garansi secara transparan sebelum pembayaran; pastikan memahami ketentuannya sebelum order.';
 
   return {
@@ -73,7 +73,7 @@ export function renderPackageDetailPage(code) {
 
   const whyBuyItems = [
     { icon: ICONS.bolt, title: 'Proses aktivasi cepat', desc: `${STORE_CONFIG.activationEta} setelah bayar` },
-    { icon: ICONS.shield, title: pkg.hasWarranty ? 'Bergaransi' : 'Harga transparan', desc: pkg.hasWarranty ? 'Sesuai durasi paket' : 'Tanpa biaya tersembunyi' },
+    { icon: ICONS.shield, title: pkg.hasWarranty ? 'Bergaransi' : 'Harga transparan', desc: pkg.hasWarranty ? pkg.warranty : 'Tanpa biaya tersembunyi' },
     { icon: ICONS.message, title: 'Admin responsif', desc: 'Siap membantu 08.00 – 22.00 WIB' },
     { icon: ICONS.checkCircle, title: 'Aman & terpercaya', desc: 'Ribuan transaksi sukses' }
   ];
@@ -81,7 +81,7 @@ export function renderPackageDetailPage(code) {
   const specRows = [
     { label: 'Masa aktif', value: pkg.durationLabel },
     { label: 'Jenis akun', value: getAccountTypeExplanation(pkg.accountType) },
-    { label: 'Garansi', value: pkg.hasWarranty ? `Garansi penuh (${pkg.warranty})` : 'Tanpa Garansi (tertulis jelas sebelum order)' },
+    { label: 'Garansi', value: pkg.hasWarranty ? pkg.warranty : 'Tanpa Garansi (tertulis jelas sebelum order)' },
     { label: 'Harga', value: formatRupiah(pkg.price), isMono: true },
     { label: 'Waktu aktivasi', value: `${STORE_CONFIG.activationEta} setelah pembayaran, admin online 08.00 – 22.00 WIB` },
     { label: 'Pengiriman', value: 'Detail akun atau undangan aktivasi dikirim langsung ke WhatsApp aktif Anda' },
