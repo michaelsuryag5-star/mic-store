@@ -233,7 +233,7 @@ function renderCheckoutDialog() {
         </div>
 
         <a
-          href="${buildWhatsAppUrl()}"
+          href="${buildWhatsAppUrl(waMessage)}"
           target="_blank"
           rel="noopener noreferrer"
           class="btn btn-primary"
@@ -253,7 +253,7 @@ function renderCheckoutDialog() {
             style="inline-size:min(240px,100%);block-size:auto;aspect-ratio:1/1;border-radius:0.75rem;border:1px solid #e5e7eb;object-fit:contain;"
           >
           <span style="font-size:0.75rem;color:#4b5563;text-align:center;">
-            Atau klik tombol WhatsApp di atas — format pesanan otomatis tersalin agar tinggal tempel di chat.
+            Klik tombol WhatsApp di atas agar format pesanan langsung terisi otomatis di chat WhatsApp (dan juga tersalin ke clipboard).
           </span>
         </div>
 
@@ -310,7 +310,7 @@ function renderCheckoutDialog() {
     previewEl?.addEventListener('click', handleManualCopy);
 
     waBtn?.addEventListener('click', async (e) => {
-      const targetUrl = e.currentTarget?.href || buildWhatsAppUrl();
+      const targetUrl = e.currentTarget?.href || buildWhatsAppUrl(waMessage);
       if (copyTextSync(waMessage, dialog)) {
         markCopiedUI();
         showToast('Format pesanan tersalin — tinggal tempel (Paste) di chat WhatsApp!');
