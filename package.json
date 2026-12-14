@@ -1,0 +1,11 @@
+{
+  "name": "mic-store",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MIC STORE — Toko Akun Digital Premium Resmi & Bergaransi",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs"
+  }
+}

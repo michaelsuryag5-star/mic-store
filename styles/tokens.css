@@ -1,0 +1,65 @@
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Core Surface & Text Palette (Electric Indigo + Warm Amber Studio) */
+  --bg-canvas: light-dark(#f6f5f1, #09090f);
+  --bg-surface-1: light-dark(#ffffff, #11121c);
+  --bg-surface-2: light-dark(#eeede7, #181a28);
+  --bg-surface-3: light-dark(#e5e3db, #212437);
+  --bg-glass: light-dark(rgba(255, 255, 255, 0.84), rgba(14, 15, 24, 0.82));
+
+  --text-primary: light-dark(#12131f, #f3f4fa);
+  --text-secondary: light-dark(#4a4d64, #a7acc6);
+  --text-muted: light-dark(#6d7188, #7b819e);
+
+  --border-subtle: light-dark(rgba(18, 19, 31, 0.09), rgba(243, 244, 250, 0.09));
+  --border-strong: light-dark(rgba(18, 19, 31, 0.18), rgba(243, 244, 250, 0.18));
+
+  /* Brand & Semantic Accents */
+  --accent-indigo: light-dark(#4f46e5, #6366f1);
+  --accent-indigo-hover: light-dark(#4338ca, #818cf8);
+  --accent-indigo-soft: light-dark(rgba(79, 70, 229, 0.10), rgba(99, 102, 241, 0.18));
+
+  --accent-amber: light-dark(#d97706, #f59e0b);
+  --accent-amber-soft: light-dark(rgba(217, 119, 6, 0.12), rgba(245, 158, 11, 0.16));
+
+  --accent-rose: light-dark(#e11d48, #fb7185);
+  --accent-rose-soft: light-dark(rgba(225, 29, 72, 0.10), rgba(251, 113, 133, 0.16));
+
+  --accent-teal: light-dark(#0d9488, #2dd4bf);
+  --accent-teal-soft: light-dark(rgba(13, 148, 136, 0.11), rgba(45, 212, 191, 0.15));
+
+  --accent-violet: light-dark(#7c3aed, #a78bfa);
+  --accent-violet-soft: light-dark(rgba(124, 58, 237, 0.11), rgba(167, 139, 250, 0.16));
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii & Spacing */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.625rem;
+  --radius-pill: 9999px;
+
+  --container-max: 1240px;
+  --gutter: clamp(1rem, 3vw, 2rem);
+
+  /* Elevation */
+  --shadow-sm: light-dark(0 1px 3px rgba(15, 17, 30, 0.06), 0 1px 3px rgba(0, 0, 0, 0.35));
+  --shadow-md: light-dark(0 10px 30px -12px rgba(18, 19, 31, 0.12), 0 14px 34px -12px rgba(0, 0, 0, 0.55));
+  --shadow-glow: light-dark(0 14px 36px -10px rgba(79, 70, 229, 0.25), 0 14px 40px -10px rgba(99, 102, 241, 0.35));
+
+  --z-sticky: 40;
+  --z-drawer: 60;
+}
