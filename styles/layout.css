@@ -417,6 +417,7 @@
 .sticky-configurator {
   position: sticky;
   inset-block-start: 5rem;
+  scroll-margin-block-start: 5.25rem;
 }
 
 @media (max-width: 960px) {

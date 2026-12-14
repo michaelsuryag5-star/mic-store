@@ -103,7 +103,7 @@ export function renderProductDetailPage(slug) {
           </div>
         </div>
 
-        <aside class="sticky-configurator surface-card" aria-label="Konfigurator pesanan">
+        <aside id="order-payment-box" class="sticky-configurator surface-card" aria-label="Konfigurator pesanan">
           <form id="inline-order-form" style="display:flex;flex-direction:column;gap:0.95rem;">
             <div>
               <span class="badge badge-instan" style="margin-bottom:0.4rem;">Order Cepat</span>
@@ -159,9 +159,22 @@ export function bindProductDetailEvents(slug, rerender) {
   });
 
   main.querySelectorAll('[data-select-pkg]').forEach((card) => {
-    card.addEventListener('click', () => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('[data-pkg-detail-link]')) return;
+      if (e.target.tagName === 'INPUT') return;
+      e.preventDefault();
       selectedPackageBySlug[slug] = card.dataset.selectPkg;
       rerender();
+      requestAnimationFrame(() => {
+        const paymentBox = document.getElementById('order-payment-box');
+        if (!paymentBox) return;
+        const rect = paymentBox.getBoundingClientRect();
+        const isMobile = window.matchMedia('(max-width: 960px)').matches;
+        const isOutOfView = rect.top < 72 || rect.bottom > window.innerHeight;
+        if (isMobile || isOutOfView) {
+          paymentBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
     });
   });
 
