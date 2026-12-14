@@ -204,9 +204,9 @@ function renderCheckoutDialog() {
           <img
             src="${escapeHtml(STORE_CONFIG.waQrImage)}"
             alt="QR Code WhatsApp Business MIC STORE"
-            width="190"
-            height="190"
-            style="inline-size:190px;block-size:auto;border-radius:0.75rem;object-fit:contain;"
+            width="240"
+            height="240"
+            style="inline-size:min(240px,100%);block-size:auto;aspect-ratio:1/1;border-radius:0.75rem;border:1px solid #e5e7eb;object-fit:contain;"
           >
           <span style="font-size:0.75rem;color:#4b5563;text-align:center;">
             Atau klik tombol WhatsApp di atas — format pesanan otomatis tersalin agar tinggal tempel di chat.

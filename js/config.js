@@ -7,7 +7,7 @@ export const STORE_CONFIG = {
   whatsappUrl: 'https://wa.me/message/RHWSWF5COXVPC1',
   whatsappDisplay: 'Hubungi WhatsApp Admin',
   whatsappLocalDisplay: 'WhatsApp Business Resmi (wa.me/message/RHWSWF5COXVPC1)',
-  waQrImage: '/assets/wa-business-qr.png',
+  waQrImage: '/assets/wa-business-qr.png?v=2',
   hours: 'Setiap hari, 08.00 – 22.00 WIB',
   activationEta: '1–20 Menit',
   paymentMethods: [
