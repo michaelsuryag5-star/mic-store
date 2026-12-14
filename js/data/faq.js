@@ -48,7 +48,7 @@ export const ORDER_STEPS = [
     step: '02',
     tag: 'HUBUNGI WA',
     title: 'Konfirmasi & Bayar via WhatsApp',
-    description: 'Masukkan nomor WhatsApp aktif (serta email khusus paket Invite), lalu klik Hubungi WhatsApp untuk menerima detail pembayaran resmi dari admin (DANA, GoPay, OVO, ShopeePay, BCA, BRI, atau QRIS).'
+    description: 'Masukkan nomor WhatsApp aktif (serta email khusus paket Invite), lalu klik Hubungi WhatsApp untuk melanjutkan pembayaran langsung bersama admin resmi.'
   },
   {
     step: '03',
@@ -81,7 +81,7 @@ export const FAQS = [
     id: 'faq-3',
     category: 'Pembayaran',
     question: 'Bagaimana sistem pembayaran di MIC STORE?',
-    answer: 'Seluruh pembayaran diarahkan dan dipandu langsung melalui WhatsApp Business resmi MIC STORE. Admin mendukung pembayaran via DANA, GoPay, OVO, ShopeePay, BCA, BRI, QRIS admin, dan transfer m-banking lainnya.'
+    answer: 'Seluruh pembayaran diarahkan dan dipandu langsung melalui WhatsApp Business resmi MIC STORE tanpa perlu memilih metode pembayaran di website.'
   },
   {
     id: 'faq-4',

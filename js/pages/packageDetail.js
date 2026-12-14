@@ -85,7 +85,7 @@ export function renderPackageDetailPage(code) {
     { label: 'Harga', value: formatRupiah(pkg.price), isMono: true },
     { label: 'Waktu aktivasi', value: `${STORE_CONFIG.activationEta} setelah pembayaran, admin online 08.00 – 22.00 WIB` },
     { label: 'Pengiriman', value: 'Detail akun atau undangan aktivasi dikirim langsung ke WhatsApp aktif Anda' },
-    { label: 'Pembayaran', value: 'Seluruh pembayaran dipandu langsung melalui WhatsApp resmi MIC STORE (Transfer Bank, E-Wallet, & QRIS admin)' }
+    { label: 'Pembayaran', value: 'Seluruh pembayaran dilakukan langsung melalui WhatsApp Business resmi MIC STORE' }
   ];
 
   return `

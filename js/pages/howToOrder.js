@@ -40,11 +40,8 @@ export function renderHowToOrderPage() {
           <div class="surface-card">
             <h2 style="font-size:1.15rem;margin-bottom:0.6rem;">Pembayaran Dipandu Admin WhatsApp</h2>
             <p class="text-secondary" style="font-size:0.88rem;margin-bottom:0.85rem;">
-              Seluruh pembayaran dialihkan langsung ke WhatsApp resmi <strong>${escapeHtml(STORE_CONFIG.name)}</strong> agar admin bisa mengirim instruksi rekening/QRIS yang tepat dan langsung mengaktifkan pesanan Anda:
+              Seluruh pembayaran dialihkan langsung ke WhatsApp Business resmi <strong>${escapeHtml(STORE_CONFIG.name)}</strong> agar admin dapat memandu transaksi dan langsung mengaktifkan pesanan Anda.
             </p>
-            <div class="payment-badges" style="margin-bottom:0.85rem;">
-              ${STORE_CONFIG.paymentMethods.map((m) => `<span class="pay-tag">${escapeHtml(m)}</span>`).join('')}
-            </div>
             <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
               ${ICONS.whatsapp} Hubungi WhatsApp Sekarang →
             </a>

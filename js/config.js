@@ -10,17 +10,7 @@ export const STORE_CONFIG = {
   waQrImage: '/assets/wa-business-qr.png?v=2',
   hours: 'Setiap hari, 08.00 – 22.00 WIB',
   activationEta: '1–20 Menit',
-  paymentMethods: [
-    'Transfer / E-Wallet via Admin WA',
-    'DANA',
-    'GoPay',
-    'OVO',
-    'ShopeePay',
-    'BCA',
-    'BRI',
-    'QRIS via Admin WA',
-    'M-Banking Lain'
-  ],
+  paymentMethods: ['Hubungi WhatsApp Admin'],
   socials: {
     whatsapp: 'https://wa.me/message/RHWSWF5COXVPC1',
     instagram: 'https://instagram.com/micstore.digital',

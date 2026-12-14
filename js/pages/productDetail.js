@@ -129,13 +129,6 @@ export function renderProductDetailPage(slug) {
               <input id="cfg-email" class="input-control" type="email" ${selectedPkg.accountType === 'Invite' ? 'required' : ''} placeholder="nama@gmail.com">
             </div>
 
-            <div class="field-group">
-              <label for="cfg-payment">Rencana Pembayaran (via Admin WA)</label>
-              <select id="cfg-payment" class="input-control">
-                ${STORE_CONFIG.paymentMethods.map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('')}
-              </select>
-            </div>
-
             <div style="padding:0.85rem;border-radius:var(--radius-md);background:var(--bg-surface-2);display:flex;justify-content:space-between;align-items:center;">
               <span class="text-secondary" style="font-size:0.875rem;">Total Bayar</span>
               <strong class="mono" id="cfg-total" style="font-size:1.25rem;color:var(--accent-indigo);">${formatRupiah(selectedPkg.price)}</strong>
@@ -187,7 +180,7 @@ export function bindProductDetailEvents(slug, rerender) {
     const wa = main.querySelector('#cfg-wa')?.value || '';
     const email = main.querySelector('#cfg-email')?.value || '';
     const qty = Number(main.querySelector('#cfg-qty')?.value || 1);
-    const paymentMethod = main.querySelector('#cfg-payment')?.value || STORE_CONFIG.paymentMethods[0];
+    const paymentMethod = STORE_CONFIG.paymentMethods[0];
 
     openCheckoutModal(currentPkg.id, {
       whatsapp: wa,

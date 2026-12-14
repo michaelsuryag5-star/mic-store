@@ -66,7 +66,6 @@ async function submitCheckoutForm() {
   const waInput = dialog.querySelector('#checkout-wa');
   const emailInput = dialog.querySelector('#checkout-email');
   const qtyInput = dialog.querySelector('#checkout-qty');
-  const paySelect = dialog.querySelector('#checkout-pay');
 
   const rawWa = waInput ? waInput.value.trim() : checkoutState.whatsapp;
   const normalizedWa = normalizeWhatsapp(rawWa);
@@ -85,7 +84,7 @@ async function submitCheckoutForm() {
   }
 
   const qty = Math.max(1, Math.min(checkoutState.pkg.stock, Number(qtyInput?.value || checkoutState.qty) || 1));
-  const paymentMethod = paySelect?.value || checkoutState.paymentMethod;
+  const paymentMethod = STORE_CONFIG.paymentMethods[0];
 
   setSavedMemberWhatsapp(normalizedWa);
   checkoutState.submitting = true;
@@ -156,10 +155,9 @@ function renderCheckoutDialog() {
       `Kode Order: ${order.orderCode}`,
       `Paket: ${order.packageTitle} (${order.qty}x)`,
       `Total: ${formatRupiah(order.totalPrice)}`,
-      `Rencana Bayar: ${order.paymentMethod}`,
       order.inviteEmail ? `Email Invite: ${order.inviteEmail}` : null,
       `No WA: +${order.whatsapp || whatsapp}`,
-      `Mohon info nomor rekening/QRIS pembayarannya ya admin, terima kasih.`
+      `Mohon info detail pembayarannya ya admin, terima kasih.`
     ]
       .filter(Boolean)
       .join('\n');
@@ -284,13 +282,6 @@ function renderCheckoutDialog() {
       `
           : ''
       }
-
-      <div class="field-group">
-        <label for="checkout-pay">Rencana Pembayaran (Dipandu Admin WA)</label>
-        <select id="checkout-pay" class="input-control">
-          ${STORE_CONFIG.paymentMethods.map((m) => `<option value="${escapeHtml(m)}" ${m === paymentMethod ? 'selected' : ''}>${escapeHtml(m)}</option>`).join('')}
-        </select>
-      </div>
 
       <div style="display:flex;justify-content:space-between;align-items:center;padding-top:0.5rem;border-top:1px solid var(--border-subtle);">
         <span class="text-secondary" style="font-size:0.9rem;">Total Pembayaran</span>

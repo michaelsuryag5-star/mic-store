@@ -128,7 +128,7 @@ export function renderAboutPage() {
           <h2 style="font-size:1.1rem;">Pembayaran via WhatsApp</h2>
           <p class="text-secondary" style="font-size:0.875rem;display:flex;gap:0.5rem;align-items:start;">
             <span style="color:var(--accent-teal);flex-shrink:0;">${ICONS.check}</span>
-            <span><strong>Konfirmasi Admin WA:</strong> Seluruh transaksi pembayaran diarahkan langsung ke WhatsApp Business resmi MIC STORE (mendukung DANA, OVO, GoPay, ShopeePay, BCA, BRI, dan QRIS admin).</span>
+            <span><strong>Konfirmasi Admin WA:</strong> Seluruh transaksi pembayaran dan konfirmasi pesanan diarahkan langsung ke WhatsApp Business resmi MIC STORE.</span>
           </p>
           <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="inline-size:fit-content;">
             ${ICONS.whatsapp} Hubungi WhatsApp Pembayaran →

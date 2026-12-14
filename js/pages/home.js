@@ -272,7 +272,7 @@ export function renderHomePage(remainingPromoSeconds) {
 
             <div class="sidebar-panel" style="background:linear-gradient(145deg,var(--accent-indigo-soft),var(--bg-surface-1));">
               <strong style="font-size:0.9rem;">Pembayaran via WhatsApp Resmi</strong>
-              <p class="text-secondary" style="font-size:0.8rem;">Seluruh pembayaran (DANA, GoPay, OVO, ShopeePay, BCA, BRI &amp; QRIS) dipandu langsung oleh admin WA.</p>
+              <p class="text-secondary" style="font-size:0.8rem;">Seluruh proses pembayaran dan konfirmasi pesanan dilakukan langsung melalui WhatsApp Business resmi MIC STORE.</p>
               <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
                 ${ICONS.whatsapp} Hubungi WhatsApp
               </a>
