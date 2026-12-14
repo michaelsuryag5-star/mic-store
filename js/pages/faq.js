@@ -30,7 +30,7 @@ export function renderFaqPage() {
         <div class="faq-sticky-intro">
           <span class="badge badge-cepat" style="inline-size:fit-content;">Pusat Bantuan</span>
           <h1 style="font-size:clamp(1.6rem,3vw,2.2rem);">Pertanyaan Umum (FAQ)</h1>
-          <p class="text-secondary">Temukan jawaban seputar proses order, keamanan paket Invite, pembayaran QRIS, dan klaim garansi di MIC STORE.</p>
+          <p class="text-secondary">Temukan jawaban seputar proses order, keamanan paket Invite, pembayaran via WhatsApp admin, dan klaim garansi di MIC STORE.</p>
 
           <div class="field-group">
             <label for="faq-search-input">Cari topik pertanyaan</label>

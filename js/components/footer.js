@@ -82,9 +82,9 @@ export function renderFooter() {
               ${ICONS.clock} ${escapeHtml(STORE_CONFIG.hours)}
             </p>
             <div>
-              <p style="font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-bottom:0.4rem;">PEMBAYARAN</p>
+              <p style="font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-bottom:0.4rem;">PEMBAYARAN VIA ADMIN WA</p>
               <div class="payment-badges">
-                ${STORE_CONFIG.paymentMethods.map((m) => `<span class="pay-tag">${escapeHtml(m)}</span>`).join('')}
+                ${STORE_CONFIG.paymentMethods.slice(1).map((m) => `<span class="pay-tag">${escapeHtml(m)}</span>`).join('')}
               </div>
             </div>
           </div>

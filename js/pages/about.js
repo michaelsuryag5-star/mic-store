@@ -33,9 +33,9 @@ export function renderAboutPage() {
 
   const aboutSteps = [
     'Pilih produk di etalase utama, lalu buka detailnya untuk melihat pilihan paket, durasi, dan garansi.',
-    'Klik tombol Pesan atau Konfigurator — detail pesanan, email invite (jika perlu), dan harga otomatis terisi.',
-    'Selesaikan pembayaran lewat QRIS atau metode pembayaran resmi yang tersedia sesuai instruksi.',
-    'Setelah pembayaran terkonfirmasi, admin mengirimkan akses akun beserta panduan pemakaiannya.'
+    'Klik tombol Pesan atau Konfigurator — detail pesanan, email invite (jika perlu), dan kode order otomatis dibuat.',
+    'Klik Hubungi WhatsApp untuk Pembayaran agar diarahkan langsung ke WhatsApp Business resmi MIC STORE.',
+    'Setelah pembayaran terkonfirmasi oleh admin di WhatsApp, akses akun beserta panduan langsung dikirimkan.'
   ];
 
   return `
@@ -50,7 +50,7 @@ export function renderAboutPage() {
         <span style="color:var(--accent-teal);font-size:0.85rem;font-weight:700;">Tentang Kami</span>
         <h1 style="font-size:clamp(1.75rem,3.4vw,2.5rem);margin:0.3rem 0 0.65rem;">Tentang ${escapeHtml(STORE_CONFIG.shortName)}</h1>
         <p class="text-secondary" style="max-inline-size:66ch;font-size:1rem;margin-bottom:1.35rem;">
-          ${escapeHtml(STORE_CONFIG.name)} adalah toko online produk dan layanan digital premium untuk kebutuhan di Indonesia: AI & produktivitas, aplikasi desain dan editing, streaming film & musik, hingga utilitas digital. Pemesanan praktis lewat website atau WhatsApp, bayar QRIS / e-wallet / transfer bank, akun aktif ${escapeHtml(STORE_CONFIG.activationEta)} dan bergaransi sesuai durasi paket.
+          ${escapeHtml(STORE_CONFIG.name)} adalah toko online produk dan layanan digital premium untuk kebutuhan di Indonesia: AI & produktivitas, aplikasi desain dan editing, streaming film & musik, hingga utilitas digital. Pemesanan praktis lewat website dan seluruh pembayaran dipandu langsung melalui WhatsApp resmi, akun aktif ${escapeHtml(STORE_CONFIG.activationEta)} dan bergaransi sesuai durasi paket.
         </p>
 
         <div class="surface-card" style="max-inline-size:680px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1rem;">
@@ -125,14 +125,14 @@ export function renderAboutPage() {
         </article>
 
         <article class="surface-card" style="display:flex;flex-direction:column;gap:0.65rem;">
-          <h2 style="font-size:1.1rem;">Pembayaran</h2>
+          <h2 style="font-size:1.1rem;">Pembayaran via WhatsApp</h2>
           <p class="text-secondary" style="font-size:0.875rem;display:flex;gap:0.5rem;align-items:start;">
             <span style="color:var(--accent-teal);flex-shrink:0;">${ICONS.check}</span>
-            <span><strong>QRIS & Transfer:</strong> Mendukung seluruh e-wallet (DANA, OVO, GoPay, ShopeePay, dan lainnya) serta mobile banking (BCA, BRI, dan bank lain).</span>
+            <span><strong>Konfirmasi Admin WA:</strong> Seluruh transaksi pembayaran diarahkan langsung ke WhatsApp Business resmi MIC STORE (mendukung DANA, OVO, GoPay, ShopeePay, BCA, BRI, dan QRIS admin).</span>
           </p>
-          <div class="payment-badges" style="margin-top:0.35rem;">
-            ${STORE_CONFIG.paymentMethods.map((m) => `<span class="pay-tag">${escapeHtml(m)}</span>`).join('')}
-          </div>
+          <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="inline-size:fit-content;">
+            ${ICONS.whatsapp} Hubungi WhatsApp Pembayaran →
+          </a>
         </article>
 
         <article class="surface-card" style="display:flex;flex-direction:column;gap:0.55rem;">

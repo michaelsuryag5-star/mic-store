@@ -4,18 +4,29 @@ export const STORE_CONFIG = {
   name: 'MIC STORE',
   shortName: 'Mic Store',
   tagline: 'Produk Digital Premium • Proses Cepat • Bergaransi Resmi',
-  whatsappNumber: '6281234567890',
-  whatsappDisplay: '+62 812-3456-7890',
-  whatsappLocalDisplay: '0812-3456-7890',
+  whatsappUrl: 'https://wa.me/message/RHWSWF5COXVPC1',
+  whatsappDisplay: 'Hubungi WhatsApp Admin',
+  whatsappLocalDisplay: 'WhatsApp Business Resmi (wa.me/message/RHWSWF5COXVPC1)',
+  waQrImage: '/assets/wa-business-qr.png',
   hours: 'Setiap hari, 08.00 – 22.00 WIB',
   activationEta: '1–20 Menit',
-  paymentMethods: ['QRIS', 'DANA', 'GoPay', 'OVO', 'ShopeePay', 'BCA', 'BRI', 'M-Banking Lain'],
+  paymentMethods: [
+    'Transfer / E-Wallet via Admin WA',
+    'DANA',
+    'GoPay',
+    'OVO',
+    'ShopeePay',
+    'BCA',
+    'BRI',
+    'QRIS via Admin WA',
+    'M-Banking Lain'
+  ],
   socials: {
-    whatsapp: 'https://wa.me/6281234567890',
+    whatsapp: 'https://wa.me/message/RHWSWF5COXVPC1',
     instagram: 'https://instagram.com/micstore.digital',
     tiktok: 'https://tiktok.com/@micstore.digital',
     facebook: 'https://facebook.com/micstore.digital',
-    channel: 'https://whatsapp.com/channel/0029VaMicStoreDemo'
+    channel: 'https://wa.me/message/RHWSWF5COXVPC1'
   },
   socialHandles: {
     instagram: '@micstore.digital',

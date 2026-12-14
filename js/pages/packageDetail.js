@@ -85,7 +85,7 @@ export function renderPackageDetailPage(code) {
     { label: 'Harga', value: formatRupiah(pkg.price), isMono: true },
     { label: 'Waktu aktivasi', value: `${STORE_CONFIG.activationEta} setelah pembayaran, admin online 08.00 – 22.00 WIB` },
     { label: 'Pengiriman', value: 'Detail akun atau undangan aktivasi dikirim langsung ke WhatsApp aktif Anda' },
-    { label: 'Pembayaran', value: 'QRIS otomatis, mendukung semua e-wallet (DANA, GoPay, OVO, ShopeePay) & m-banking (BCA, BRI)' }
+    { label: 'Pembayaran', value: 'Seluruh pembayaran dipandu langsung melalui WhatsApp resmi MIC STORE (Transfer Bank, E-Wallet, & QRIS admin)' }
   ];
 
   return `
@@ -160,10 +160,10 @@ export function renderPackageDetailPage(code) {
 
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0.75rem;">
             <button type="button" class="btn btn-primary" id="pkg-buy-now-btn" style="padding-block:0.85rem;">
-              ${ICONS.bolt} Beli Sekarang (QRIS)
+              ${ICONS.whatsapp} Beli Sekarang via WhatsApp
             </button>
             <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding-block:0.85rem;">
-              ${ICONS.message} Chat Admin
+              ${ICONS.message} Hubungi WhatsApp
             </a>
           </div>
 

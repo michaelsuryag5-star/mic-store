@@ -46,9 +46,9 @@ export const ORDER_STEPS = [
   },
   {
     step: '02',
-    tag: 'BAYAR QRIS',
-    title: 'Isi Nomor WA & Scan QRIS',
-    description: 'Masukkan nomor WhatsApp aktif (serta email khusus paket Invite), lalu bayar via QRIS dari DANA, GoPay, OVO, ShopeePay, BCA, atau BRI.'
+    tag: 'HUBUNGI WA',
+    title: 'Konfirmasi & Bayar via WhatsApp',
+    description: 'Masukkan nomor WhatsApp aktif (serta email khusus paket Invite), lalu klik Hubungi WhatsApp untuk menerima detail pembayaran resmi dari admin (DANA, GoPay, OVO, ShopeePay, BCA, BRI, atau QRIS).'
   },
   {
     step: '03',
@@ -80,8 +80,8 @@ export const FAQS = [
   {
     id: 'faq-3',
     category: 'Pembayaran',
-    question: 'Metode pembayaran apa saja yang tersedia?',
-    answer: 'Kami menerima QRIS All Payment yang bisa dipindai langsung dari DANA, GoPay, OVO, ShopeePay, SeaBank, BCA, BRI, Mandiri, BNI, dan aplikasi mobile banking lainnya tanpa biaya admin tambahan yang memberatkan.'
+    question: 'Bagaimana sistem pembayaran di MIC STORE?',
+    answer: 'Seluruh pembayaran diarahkan dan dipandu langsung melalui WhatsApp Business resmi MIC STORE. Admin mendukung pembayaran via DANA, GoPay, OVO, ShopeePay, BCA, BRI, QRIS admin, dan transfer m-banking lainnya.'
   },
   {
     id: 'faq-4',

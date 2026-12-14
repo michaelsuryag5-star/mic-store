@@ -8,7 +8,6 @@ import {
   escapeHtml,
   formatRupiah,
   generateOrderCode,
-  generateQrisSvg,
   normalizeWhatsapp
 } from '../utils/format.js';
 import { ICONS } from './icons.js';
@@ -19,7 +18,7 @@ let checkoutState = {
   qty: 1,
   whatsapp: '',
   inviteEmail: '',
-  paymentMethod: 'QRIS',
+  paymentMethod: STORE_CONFIG.paymentMethods[0],
   order: null,
   submitting: false
 };
@@ -46,7 +45,7 @@ export function openCheckoutModal(packageId, prefill = {}) {
     qty: Math.max(1, Number(prefill.qty) || 1),
     whatsapp: prefill.whatsapp || getSavedMemberWhatsapp() || '',
     inviteEmail: prefill.inviteEmail || '',
-    paymentMethod: prefill.paymentMethod || 'QRIS',
+    paymentMethod: prefill.paymentMethod || STORE_CONFIG.paymentMethods[0],
     order: null,
     submitting: false
   };
@@ -107,7 +106,6 @@ async function submitCheckoutForm() {
       paymentMethod
     });
   } catch (err) {
-    // Fallback offline order creation if network is unreachable
     const totalPrice = checkoutState.pkg.price * qty;
     order = {
       orderCode: generateOrderCode(),
@@ -122,10 +120,12 @@ async function submitCheckoutForm() {
       whatsapp: normalizedWa,
       inviteEmail: isInvite ? emailVal : '',
       paymentMethod,
-      status: 'Menunggu Pembayaran QRIS',
+      status: 'Menunggu Konfirmasi WhatsApp',
       stepIndex: 1,
       createdAt: new Date().toISOString(),
-      note: err?.message ? `Mode offline (${err.message})` : 'Scan QRIS lalu konfirmasi ke WhatsApp admin.'
+      note: err?.message
+        ? `Mode offline (${err.message})`
+        : 'Hubungi admin melalui WhatsApp resmi MIC STORE untuk instruksi pembayaran & aktivasi.'
     };
   }
 
@@ -140,7 +140,7 @@ async function submitCheckoutForm() {
     submitting: false
   };
   renderCheckoutDialog();
-  showToast(`Pesanan ${order.orderCode} berhasil dibuat!`);
+  showToast(`Pesanan ${order.orderCode} dibuat! Lanjutkan pembayaran lewat WhatsApp.`);
 }
 
 function renderCheckoutDialog() {
@@ -152,21 +152,21 @@ function renderCheckoutDialog() {
 
   if (order) {
     const waMessage = [
-      `Halo admin ${STORE_CONFIG.name}, saya sudah membuat pesanan:`,
+      `Halo admin ${STORE_CONFIG.name}, saya ingin melakukan pembayaran & aktivasi pesanan:`,
       `Kode Order: ${order.orderCode}`,
       `Paket: ${order.packageTitle} (${order.qty}x)`,
       `Total: ${formatRupiah(order.totalPrice)}`,
-      `Metode: ${order.paymentMethod}`,
+      `Rencana Bayar: ${order.paymentMethod}`,
       order.inviteEmail ? `Email Invite: ${order.inviteEmail}` : null,
       `No WA: +${order.whatsapp || whatsapp}`,
-      `Mohon diproses ya min, terima kasih.`
+      `Mohon info nomor rekening/QRIS pembayarannya ya admin, terima kasih.`
     ]
       .filter(Boolean)
       .join('\n');
 
     dialog.innerHTML = `
       <div class="dialog-head">
-        <h1 id="checkout-dialog-title">Pembayaran QRIS • ${escapeHtml(order.orderCode)}</h1>
+        <h1 id="checkout-dialog-title">Lanjutkan ke WhatsApp • ${escapeHtml(order.orderCode)}</h1>
         <form method="dialog">
           <button type="submit" class="icon-btn" aria-label="Tutup modal">${ICONS.close}</button>
         </form>
@@ -180,40 +180,61 @@ function renderCheckoutDialog() {
           <span class="mono" style="font-size:1.15rem;font-weight:700;color:var(--accent-indigo);">${formatRupiah(order.totalPrice)}</span>
         </div>
 
-        <div class="qris-box">
-          <div style="display:flex;justify-content:space-between;inline-size:100%;font-size:0.8rem;font-weight:700;">
-            <span>QRIS ALL PAYMENT</span>
-            <span class="mono">${escapeHtml(order.orderCode)}</span>
+        <div class="surface-card" style="padding:0.9rem;display:flex;flex-direction:column;gap:0.55rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+            <strong style="font-size:0.84rem;">Format Pesanan Siap Kirim</strong>
+            <span class="badge badge-cepat">Pembayaran via Admin WA</span>
           </div>
-          ${generateQrisSvg(`${order.orderCode}-${order.totalPrice}`)}
-          <span style="font-size:0.78rem;color:#4b5563;text-align:center;">
-            Scan via DANA, GoPay, OVO, ShopeePay, BCA, BRI, atau M-Banking lainnya (${escapeHtml(order.paymentMethod)})
+          <pre style="margin:0;white-space:pre-wrap;font-family:var(--font-mono);font-size:0.76rem;line-height:1.45;padding:0.65rem;border-radius:var(--radius-sm);background:var(--bg-surface-2);color:var(--text-primary);">${escapeHtml(waMessage)}</pre>
+        </div>
+
+        <a
+          href="${buildWhatsAppUrl()}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+          id="open-wa-payment-btn"
+          style="inline-size:100%;padding-block:0.85rem;"
+        >
+          ${ICONS.whatsapp} Hubungi WhatsApp untuk Pembayaran →
+        </a>
+
+        <div class="qris-box" style="padding:0.9rem;">
+          <strong style="font-size:0.82rem;color:#111827;">Scan QR WhatsApp Business ${escapeHtml(STORE_CONFIG.shortName)}</strong>
+          <img
+            src="${escapeHtml(STORE_CONFIG.waQrImage)}"
+            alt="QR Code WhatsApp Business MIC STORE"
+            width="190"
+            height="190"
+            style="inline-size:190px;block-size:auto;border-radius:0.75rem;object-fit:contain;"
+          >
+          <span style="font-size:0.75rem;color:#4b5563;text-align:center;">
+            Atau klik tombol WhatsApp di atas — format pesanan otomatis tersalin agar tinggal tempel di chat.
           </span>
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;">
           <button type="button" class="btn btn-outline" id="copy-order-code-btn">
-            Salin Kode Order
+            Salin Format Pesanan
           </button>
           <a href="#/lacak?code=${encodeURIComponent(order.orderCode)}" class="btn btn-outline" id="track-created-order-btn">
             Lacak Pesanan
           </a>
         </div>
-
-        <a href="${buildWhatsAppUrl(waMessage)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="inline-size:100%;">
-          ${ICONS.whatsapp} Konfirmasi ke WhatsApp Admin
-        </a>
       </div>
     `;
 
-    dialog.querySelector('#copy-order-code-btn')?.addEventListener('click', async () => {
+    const copyFormat = async () => {
       try {
-        await navigator.clipboard.writeText(order.orderCode);
-        showToast(`Kode ${order.orderCode} disalin ke clipboard.`);
+        await navigator.clipboard.writeText(waMessage);
+        showToast('Format pesanan disalin — tinggal tempel di chat WhatsApp!');
       } catch {
         showToast(`Kode pesanan Anda: ${order.orderCode}`);
       }
-    });
+    };
+
+    dialog.querySelector('#copy-order-code-btn')?.addEventListener('click', copyFormat);
+    dialog.querySelector('#open-wa-payment-btn')?.addEventListener('click', copyFormat);
 
     dialog.querySelector('#track-created-order-btn')?.addEventListener('click', () => {
       dialog.close();
@@ -225,7 +246,7 @@ function renderCheckoutDialog() {
 
   dialog.innerHTML = `
     <div class="dialog-head">
-      <h1 id="checkout-dialog-title">Checkout Cepat • ${escapeHtml(STORE_CONFIG.name)}</h1>
+      <h1 id="checkout-dialog-title">Order via WhatsApp • ${escapeHtml(STORE_CONFIG.name)}</h1>
       <form method="dialog">
         <button type="submit" class="icon-btn" aria-label="Tutup modal">${ICONS.close}</button>
       </form>
@@ -265,7 +286,7 @@ function renderCheckoutDialog() {
       }
 
       <div class="field-group">
-        <label for="checkout-pay">Channel Pembayaran</label>
+        <label for="checkout-pay">Rencana Pembayaran (Dipandu Admin WA)</label>
         <select id="checkout-pay" class="input-control">
           ${STORE_CONFIG.paymentMethods.map((m) => `<option value="${escapeHtml(m)}" ${m === paymentMethod ? 'selected' : ''}>${escapeHtml(m)}</option>`).join('')}
         </select>
@@ -277,7 +298,7 @@ function renderCheckoutDialog() {
       </div>
 
       <button type="submit" id="modal-checkout-submit" class="btn btn-primary" style="inline-size:100%;">
-        ${ICONS.bolt} Buat Kode QRIS & Pesan
+        ${ICONS.whatsapp} Buat Pesanan &amp; Hubungi WhatsApp
       </button>
     </form>
   `;

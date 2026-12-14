@@ -151,7 +151,7 @@ export async function createOrderInSupabase({ packageCode, qty, whatsapp, invite
       p_qty: qty,
       p_whatsapp: whatsapp,
       p_invite_email: inviteEmail || null,
-      p_payment_method: paymentMethod || 'QRIS'
+      p_payment_method: paymentMethod || STORE_CONFIG.paymentMethods[0]
     }
   });
   // Refresh catalog stock & store stats in the background

@@ -130,7 +130,7 @@ export function renderProductDetailPage(slug) {
             </div>
 
             <div class="field-group">
-              <label for="cfg-payment">Metode Pembayaran</label>
+              <label for="cfg-payment">Rencana Pembayaran (via Admin WA)</label>
               <select id="cfg-payment" class="input-control">
                 ${STORE_CONFIG.paymentMethods.map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('')}
               </select>
@@ -142,7 +142,7 @@ export function renderProductDetailPage(slug) {
             </div>
 
             <button type="submit" class="btn btn-primary" style="inline-size:100%;">
-              ${ICONS.bolt} Lanjut Pembayaran QRIS
+              ${ICONS.whatsapp} Pesan &amp; Bayar via WhatsApp
             </button>
             <a href="#/paket/${selectedPkg.id}" class="btn btn-outline btn-sm" style="inline-size:100%;">
               Lihat Detail, S&amp;K &amp; Ulasan Paket →
@@ -187,7 +187,7 @@ export function bindProductDetailEvents(slug, rerender) {
     const wa = main.querySelector('#cfg-wa')?.value || '';
     const email = main.querySelector('#cfg-email')?.value || '';
     const qty = Number(main.querySelector('#cfg-qty')?.value || 1);
-    const paymentMethod = main.querySelector('#cfg-payment')?.value || 'QRIS';
+    const paymentMethod = main.querySelector('#cfg-payment')?.value || STORE_CONFIG.paymentMethods[0];
 
     openCheckoutModal(currentPkg.id, {
       whatsapp: wa,

@@ -88,7 +88,7 @@ export function renderHomePage(remainingPromoSeconds) {
             </h1>
             <p class="hero-lead">
               Canva Pro, Gemini AI, Muse AI, ChatGPT, CapCut Pro, hingga ExpressVPN — mulai
-              <strong class="mono">${formatRupiah(5100)}</strong>. Aktivasi cepat 1–20 menit via QRIS dengan garansi jelas di setiap paket.
+              <strong class="mono">${formatRupiah(5100)}</strong>. Aktivasi cepat 1–20 menit langsung melalui WhatsApp resmi dengan garansi jelas di setiap paket.
             </p>
           </div>
 
@@ -267,10 +267,10 @@ export function renderHomePage(remainingPromoSeconds) {
             </div>
 
             <div class="sidebar-panel" style="background:linear-gradient(145deg,var(--accent-indigo-soft),var(--bg-surface-1));">
-              <strong style="font-size:0.9rem;">Pembayaran Praktis QRIS</strong>
-              <p class="text-secondary" style="font-size:0.8rem;">Mendukung DANA, GoPay, OVO, ShopeePay, BCA, BRI & semua m-banking.</p>
-              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-                ${ICONS.whatsapp} Chat Admin
+              <strong style="font-size:0.9rem;">Pembayaran via WhatsApp Resmi</strong>
+              <p class="text-secondary" style="font-size:0.8rem;">Seluruh pembayaran (DANA, GoPay, OVO, ShopeePay, BCA, BRI &amp; QRIS) dipandu langsung oleh admin WA.</p>
+              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                ${ICONS.whatsapp} Hubungi WhatsApp
               </a>
             </div>
           </aside>
@@ -422,7 +422,7 @@ export function renderHomePage(remainingPromoSeconds) {
           <span class="badge badge-manual" style="inline-size:fit-content;">Pusat Bantuan</span>
           <h2 style="font-size:clamp(1.35rem,2.3vw,1.8rem);">Pertanyaan Umum (FAQ)</h2>
           <p class="text-secondary" style="font-size:0.9375rem;">
-            Jawaban cepat seputar aktivasi, pembayaran QRIS, perbedaan paket, dan klaim garansi di MIC STORE.
+            Jawaban cepat seputar aktivasi, pembayaran via WhatsApp admin, perbedaan paket, dan klaim garansi di MIC STORE.
           </p>
           <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
             <a href="#/faq" class="btn btn-outline btn-sm">Semua FAQ →</a>

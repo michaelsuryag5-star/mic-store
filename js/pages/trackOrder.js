@@ -25,7 +25,7 @@ export function renderTrackOrderPage() {
       ? remoteTrackedOrder
       : findOrderByCode(activeCode);
 
-  const steps = ['Pesanan Dibuat', 'Pembayaran QRIS', 'Proses Admin', 'Akun Aktif'];
+  const steps = ['Pesanan Dibuat', 'Bayar via WhatsApp', 'Proses Admin', 'Akun Aktif'];
 
   return `
     <div class="container section-block">

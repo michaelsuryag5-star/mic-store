@@ -35,9 +35,8 @@ export function normalizeWhatsapp(raw) {
   return `62${digits}`;
 }
 
-export function buildWhatsAppUrl(message) {
-  const text = encodeURIComponent(message || `Halo admin ${STORE_CONFIG.name}, saya ingin bertanya seputar produk.`);
-  return `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${text}`;
+export function buildWhatsAppUrl() {
+  return STORE_CONFIG.whatsappUrl;
 }
 
 export function generateOrderCode() {

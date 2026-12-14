@@ -34,10 +34,10 @@ const SEED_ORDERS = [
     whatsapp: '6281399994455',
     inviteEmail: 'desain.kreatif@gmail.com',
     paymentMethod: 'DANA',
-    status: 'Menunggu Verifikasi Pembayaran',
+    status: 'Menunggu Konfirmasi WhatsApp',
     stepIndex: 1,
     createdAt: '2026-12-14T11:45:00+07:00',
-    note: 'Silakan selesaikan pembayaran QRIS dan klik Konfirmasi WhatsApp Admin.'
+    note: 'Silakan hubungi WhatsApp Business resmi MIC STORE untuk menyelesaikan pembayaran.'
   }
 ];
 
