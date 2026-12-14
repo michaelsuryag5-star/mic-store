@@ -1,5 +1,6 @@
 const ORDERS_KEY = 'micstore_orders_v1';
 const MEMBER_WA_KEY = 'micstore_member_wa_v1';
+const FAVORITES_KEY = 'micstore_favorites_v1';
 
 const SEED_ORDERS = [
   {
@@ -89,4 +90,30 @@ export function setSavedMemberWhatsapp(wa) {
   } catch {
     /* ignore storage errors */
   }
+}
+
+export function getFavorites() {
+  try {
+    const raw = localStorage.getItem(FAVORITES_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export function isFavorite(packageId) {
+  return getFavorites().includes(packageId);
+}
+
+export function toggleFavorite(packageId) {
+  const list = getFavorites();
+  const exists = list.includes(packageId);
+  const next = exists ? list.filter((id) => id !== packageId) : [packageId, ...list];
+  try {
+    localStorage.setItem(FAVORITES_KEY, JSON.stringify(next));
+  } catch {
+    /* ignore storage errors */
+  }
+  return !exists;
 }

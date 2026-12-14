@@ -99,7 +99,7 @@ export function renderPricelistPage() {
                   </a>
                 </td>
                 <td>
-                  <div style="font-weight:600;">${escapeHtml(pkg.title)}</div>
+                  <a href="#/paket/${pkg.id}" style="font-weight:600;color:var(--text-primary);display:block;">${escapeHtml(pkg.title)}</a>
                   ${pkg.monthlyEstimate ? `<span class="text-muted mono" style="font-size:0.75rem;">${escapeHtml(formatMonthly(pkg.monthlyEstimate))}</span>` : ''}
                 </td>
                 <td><span class="pay-tag">${escapeHtml(pkg.accountType)}</span></td>

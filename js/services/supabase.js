@@ -173,3 +173,15 @@ export async function fetchMemberOrdersFromSupabase(whatsapp) {
   });
   return Array.isArray(rows) ? rows : [];
 }
+
+export async function incrementPackageViewInSupabase(packageCode) {
+  try {
+    const nextViews = await supabaseRest('rpc/increment_package_view', {
+      method: 'POST',
+      body: { p_package_code: packageCode }
+    });
+    return Number(nextViews || 0);
+  } catch {
+    return null;
+  }
+}

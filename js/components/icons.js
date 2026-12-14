@@ -7,10 +7,8 @@ export function renderMicLogo(size = 38) {
       </linearGradient>
     </defs>
     <rect width="40" height="40" rx="11" fill="url(#mic-logo-grad)" />
-    <rect x="16" y="8" width="8" height="14" rx="4" fill="#ffffff" />
-    <path d="M12 19a8 8 0 0 0 16 0" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
-    <path d="M20 27v5m-4 0h8" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
-    <circle cx="31" cy="10" r="3" fill="#4ade80" stroke="#111827" stroke-width="1.2" />
+    <path d="M9.5 29V11.5L20 22.5L30.5 11.5V29" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M20 7.5L21.1 10.4L24 11.5L21.1 12.6L20 15.5L18.9 12.6L16 11.5L18.9 10.4Z" fill="#fde68a" />
   </svg>`;
 }
 
@@ -70,7 +68,12 @@ export const ICONS = {
   external: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>`,
   facebook: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 4v2.2H8v3h2.5V21h3Z"/></svg>`,
   instagram: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>`,
-  tiktok: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M15.5 3h2.4c.2 1.8 1.3 3.3 3.1 3.9v2.4a6.4 6.4 0 0 1-3.1-.9v6.2a5.4 5.4 0 1 1-4.8-5.4v2.6a2.8 2.8 0 1 0 2.4 2.8V3Z"/></svg>`
+  tiktok: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M15.5 3h2.4c.2 1.8 1.3 3.3 3.1 3.9v2.4a6.4 6.4 0 0 1-3.1-.9v6.2a5.4 5.4 0 1 1-4.8-5.4v2.6a2.8 2.8 0 1 0 2.4 2.8V3Z"/></svg>`,
+  heart: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg>`,
+  heartFilled: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg>`,
+  eye: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`,
+  message: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>`,
+  checkCircle: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>`
 };
 
 export function renderSpeedBadge(speed) {

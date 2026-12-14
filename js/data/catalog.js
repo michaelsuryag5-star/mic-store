@@ -383,6 +383,7 @@ function hydratePackage(pkg, product) {
 
   return {
     ...pkg,
+    views: Number(pkg.views ?? 9),
     productSlug: product.slug,
     productName: product.name,
     category: product.category,
@@ -496,6 +497,7 @@ export function applyLiveCatalog(productRows, packageRows, activityRows = null) 
         hasWarranty: Boolean(pkg.has_warranty),
         sold: Number(pkg.sold || 0),
         stock: Number(pkg.stock || 0),
+        views: Number(pkg.views || 0),
         features: Array.isArray(pkg.features) ? pkg.features : [],
         productSlug: prod.slug,
         productName: prod.name,

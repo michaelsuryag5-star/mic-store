@@ -3,9 +3,9 @@ import { renderHeader } from './components/header.js';
 import { renderFooter } from './components/footer.js';
 import { ensureCheckoutDialogMounted } from './components/checkoutModal.js';
 import { ensureMemberDialogMounted, openMemberModal } from './components/memberModal.js';
-import { syncAllFromSupabase } from './services/supabase.js';
 import { bindHomeEvents, renderHomePage } from './pages/home.js';
 import { bindProductDetailEvents, renderProductDetailPage } from './pages/productDetail.js';
+import { bindPackageDetailEvents, renderPackageDetailPage } from './pages/packageDetail.js';
 import { bindPricelistEvents, renderPricelistPage } from './pages/pricelist.js';
 import { renderHowToOrderPage } from './pages/howToOrder.js';
 import { bindTestimonialsEvents, renderTestimonialsPage } from './pages/testimonials.js';
@@ -14,6 +14,8 @@ import { bindFaqEvents, renderFaqPage } from './pages/faq.js';
 import { renderAboutPage } from './pages/about.js';
 import { bindTrackOrderEvents, renderTrackOrderPage, setTrackQueryCode } from './pages/trackOrder.js';
 import { bindAiFreeEvents, renderAiFreePage } from './pages/aiFree.js';
+import { getPackageById } from './data/catalog.js';
+import { incrementPackageViewInSupabase, syncAllFromSupabase } from './services/supabase.js';
 import { initTheme, toggleTheme } from './utils/theme.js';
 import { bindDialogReset, openModalDialog } from './utils/dialog.js';
 import { formatCountdown } from './utils/format.js';
@@ -66,6 +68,23 @@ function renderApp({ scrollTop = false } = {}) {
     document.title = `${slug.toUpperCase()} — ${STORE_CONFIG.name}`;
     main.innerHTML = renderProductDetailPage(slug);
     bindProductDetailEvents(slug, () => renderApp());
+  } else if (cleanPath.startsWith('/paket/')) {
+    const code = cleanPath.replace('/paket/', '').split('/')[0];
+    const pkg = getPackageById(code);
+    document.title = `${pkg ? pkg.title : code.toUpperCase()} — ${STORE_CONFIG.name}`;
+    main.innerHTML = renderPackageDetailPage(code);
+    bindPackageDetailEvents(code, () => renderApp());
+    if (pkg && !renderApp._viewedCodes?.has(code)) {
+      renderApp._viewedCodes = renderApp._viewedCodes || new Set();
+      renderApp._viewedCodes.add(code);
+      incrementPackageViewInSupabase(code).then((nextViews) => {
+        if (nextViews != null && nextViews > 0) {
+          pkg.views = nextViews;
+          const el = document.getElementById('pkg-views-count');
+          if (el) el.textContent = String(nextViews);
+        }
+      });
+    }
   } else if (cleanPath === '/pricelist') {
     document.title = `Pricelist — ${STORE_CONFIG.name}`;
     main.innerHTML = renderPricelistPage();

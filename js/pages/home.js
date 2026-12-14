@@ -140,7 +140,7 @@ export function renderHomePage(remainingPromoSeconds) {
             <div style="display:flex;align-items:center;gap:0.85rem;">
               ${renderProductBadge(promo.productSlug, 48)}
               <div>
-                <h2 style="font-size:1.05rem;">${escapeHtml(promo.title)}</h2>
+                <h2 style="font-size:1.05rem;"><a href="#/paket/${promo.id}">${escapeHtml(promo.title)}</a></h2>
                 <p style="font-size:0.82rem;color:#cbd5e1;">${escapeHtml(formatMonthly(promo.monthlyEstimate))} • Stok: ${promo.stock}</p>
               </div>
             </div>

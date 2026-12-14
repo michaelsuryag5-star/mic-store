@@ -89,12 +89,13 @@ export function renderProductDetailPage(slug) {
                     .join('')}
                 </ul>
 
-                <div style="margin-top:auto;padding-top:0.65rem;border-top:1px solid var(--border-subtle);display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;">
+                <div style="margin-top:auto;padding-top:0.65rem;border-top:1px solid var(--border-subtle);display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;gap:0.5rem;">
                   <span style="font-weight:600;color:${pkg.hasWarranty ? 'var(--accent-teal)' : 'var(--text-muted)'};">
                     ${pkg.hasWarranty ? ICONS.shield : ''} ${escapeHtml(pkg.warranty)}
                   </span>
-                  <span class="text-muted mono">${pkg.sold} terjual • Stok ${pkg.stock}</span>
+                  <a href="#/paket/${pkg.id}" data-pkg-detail-link style="color:var(--accent-indigo);font-weight:700;">Detail &amp; S&amp;K →</a>
                 </div>
+                <div class="text-muted mono" style="font-size:0.74rem;">${pkg.sold} terjual • Stok ${pkg.stock} • ${pkg.views} dilihat</div>
               </label>
             `;
               })
@@ -143,6 +144,9 @@ export function renderProductDetailPage(slug) {
             <button type="submit" class="btn btn-primary" style="inline-size:100%;">
               ${ICONS.bolt} Lanjut Pembayaran QRIS
             </button>
+            <a href="#/paket/${selectedPkg.id}" class="btn btn-outline btn-sm" style="inline-size:100%;">
+              Lihat Detail, S&amp;K &amp; Ulasan Paket →
+            </a>
           </form>
         </aside>
       </div>
@@ -154,6 +158,12 @@ export function bindProductDetailEvents(slug, rerender) {
   const main = document.getElementById('app-main');
   const product = getProductBySlug(slug);
   if (!main || !product) return;
+
+  main.querySelectorAll('[data-pkg-detail-link]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.stopPropagation();
+    });
+  });
 
   main.querySelectorAll('[data-select-pkg]').forEach((card) => {
     card.addEventListener('click', () => {
